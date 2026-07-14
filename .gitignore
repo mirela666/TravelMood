@@ -1,0 +1,15 @@
+# Windows
+desktop.ini
+Thumbs.db
+
+# Angular
+travel-app/node_modules/
+travel-app/.angular/
+travel-app/dist/
+
+# Spring Boot
+travelmood-backend/travelmood-backend/target/
+
+# IDE
+.vscode/
+.idea/

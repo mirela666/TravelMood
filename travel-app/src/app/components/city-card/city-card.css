@@ -1,0 +1,55 @@
+.city-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.12);
+
+    transition:.35s;
+
+}
+
+.city-card:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.city-card img{
+
+    width:100%;
+
+    height:230px;
+
+    object-fit:cover;
+
+}
+
+.city-card h3{
+
+    padding:20px 20px 10px;
+
+    font-size:28px;
+
+    color:#0f4c81;
+
+}
+
+.city-card p{
+
+    padding:0 20px;
+
+    color:#555;
+
+    line-height:1.6;
+
+}
+
+.city-card button{
+
+    margin:20px;
+
+}

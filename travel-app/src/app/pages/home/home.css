@@ -1,0 +1,209 @@
+.home {
+  min-height: 100vh;
+}
+
+.hero-banner {
+  height: 48vh;
+  background:
+    linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.35)),
+    url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+h1 {
+  text-align: center;
+  font-size: 56px;
+  color: #c96c3a;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+h2 {
+  text-align: center;
+  color: #4a403a;
+  margin-bottom: 35px;
+  font-size: 28px;
+}
+
+.hero-text {
+  text-align: center;
+  color: #6f625c;
+  font-size: 20px;
+  margin-bottom: 40px;
+}
+
+.mode-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+button {
+  background: #c96c3a;
+  color: white;
+  border: none;
+  border-radius: 14px;
+  padding: 14px 24px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: translateY(-4px);
+  background: #a94f24;
+}
+
+input {
+  display: block;
+  margin: auto;
+  width: 420px;
+  max-width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  border: 2px solid #ffd6b3;
+  font-size: 17px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.city-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-top: 35px;
+}
+
+.city-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  transition: 0.35s;
+}
+
+.city-card:hover {
+  transform: translateY(-10px);
+}
+
+.city-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+.city-card h3 {
+  padding: 20px 20px 10px;
+  font-size: 28px;
+  color: #c96c3a;
+}
+
+.city-card p {
+  padding: 0 20px;
+  color: #555;
+  line-height: 1.6;
+}
+
+.city-card button {
+  margin: 20px;
+}
+
+.assistant-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.assistant-options button {
+  background: white;
+  color: #c96c3a;
+  border: 2px solid #c96c3a;
+}
+
+.assistant-options button.active {
+  background: #c96c3a;
+  color: white;
+}
+
+.empty-state {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  margin-top: 40px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.dark-mode {
+  background: #1f1b18;
+  color: white;
+  min-height: 100vh;
+}
+
+.dark-mode h2,
+.dark-mode .hero-text {
+  color: #f5e5d8;
+}
+
+.dark-mode .city-card {
+  background: #2b2521;
+}
+
+.dark-mode .city-card p {
+  color: #f2e7df;
+}
+
+.hero-actions {
+  position: absolute;
+  top: 25px;
+  left: 30px;
+  display: flex;
+  gap: 12px;
+}
+
+.hero-overlay {
+  text-align: center;
+  color: white;
+}
+
+.hero-overlay h1 {
+  font-size: 76px;
+  margin: 0;
+  color: white;
+  text-shadow: 0 6px 18px rgba(0,0,0,.4);
+}
+
+.hero-overlay p {
+  font-size: 24px;
+  margin-top: 18px;
+  color: white;
+}
+
+.choice-section {
+    text-align: center;
+    padding: 20px 30px 10px;
+    margin-top: -20px;
+    position: relative;
+    z-index: 2;
+}
+
+.choice-section h2 {
+  font-size: 34px;
+  color: #4a403a;
+}
+
+.mode-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 15px;
+  margin-bottom: 15px;
+}

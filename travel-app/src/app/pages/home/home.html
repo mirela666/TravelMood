@@ -1,0 +1,176 @@
+
+<div class="home" [class.dark-mode]="isDarkMode">
+  <section class="hero-banner">
+    <div class="hero-actions">
+      <button type="button" (click)="toggleDarkMode()">
+        {{ isDarkMode ? '☀️ Light' : '🌙 Dark' }}
+      </button>
+
+      <button type="button" routerLink="/about">
+        About
+      </button>
+    </div>
+
+    <div class="hero-overlay">
+      <h1>TravelMood</h1>
+      <p>Discover amazing destinations tailored to your travel style.</p>
+    </div>
+  </section>
+
+  <section class="choice-section">
+    <h2>What are you looking for in this trip?</h2>
+
+    <div class="mode-buttons">
+      <button type="button" (click)="chooseMode('destination')">
+        📍 I know my destination
+      </button>
+
+      <button type="button" (click)="chooseMode('assistant')">
+        ✨ Help me choose
+      </button>
+    </div>
+  </section>
+
+
+ 
+
+  @if (mode === 'destination') {
+    <input
+      type="text"
+      placeholder="Search a city or country..."
+      [(ngModel)]="searchText"
+    />
+
+    @if (searchText && filteredCities.length === 0) {
+      <div class="empty-state">
+        <h3>😕 No destinations found</h3>
+        <p>Try searching another city or country.</p>
+      </div>
+    }
+
+    <div class="city-list">
+      @for (city of filteredCities; track city.id) {
+        <div class="city-card">
+          <img [src]="city.imageUrl" [alt]="city.name">
+          <h3>{{ city.name }}</h3>
+          <p><strong>{{ city.shortTagline }}</strong></p>
+          <p>{{ city.country }}</p>
+          <p>{{ city.description }}</p>
+
+          <button type="button" [routerLink]="['/city', city.id]">
+            Explore City
+          </button>
+        </div>
+      }
+    </div>
+  }
+
+  @if (mode === 'assistant') {
+    @if (assistantStep === 1) {
+      <h3>Choose your vibe</h3>
+
+      <div class="assistant-options">
+        @for (vibe of vibeOptions; track vibe) {
+          <button
+            type="button"
+            [class.active]="selectedVibes.includes(vibe)"
+            (click)="toggleVibe(vibe)"
+          >
+            {{ vibe }}
+          </button>
+        }
+      </div>
+
+      <button type="button" class="next-button" (click)="assistantStep = 2">
+        Next →
+      </button>
+    }
+
+    @if (assistantStep === 2) {
+      <h3>Who are you travelling with?</h3>
+
+      <div class="assistant-options">
+        @for (group of groupTypes; track group) {
+          <button
+            type="button"
+            [class.active]="selectedGroupType === group"
+            (click)="selectedGroupType = group"
+          >
+            {{ group }}
+          </button>
+        }
+      </div>
+
+      <button type="button" class="next-button" (click)="assistantStep = 3">
+        Next →
+      </button>
+    }
+
+    @if (assistantStep === 3) {
+      <h3>Which season are you planning for?</h3>
+
+      <div class="assistant-options">
+        @for (season of seasons; track season) {
+          <button
+            type="button"
+            [class.active]="selectedSeason === season"
+            (click)="selectedSeason = season"
+          >
+            {{ season }}
+          </button>
+        }
+      </div>
+
+      <button type="button" class="next-button" (click)="assistantStep = 4">
+        Next →
+      </button>
+    }
+
+    @if (assistantStep === 4) {
+      <h3>Choose your budget style</h3>
+
+      <div class="assistant-options">
+        @for (budget of budgetStyles; track budget) {
+          <button
+            type="button"
+            [class.active]="selectedBudgetStyle === budget"
+            (click)="selectedBudgetStyle = budget"
+          >
+            {{ budget }}
+          </button>
+        }
+      </div>
+
+      <button
+        type="button"
+        class="next-button"
+        [disabled]="isLoading"
+        (click)="suggestDestinations()"
+      >
+        Suggest Destinations
+      </button>
+    }
+
+    
+    @if (assistantStep === 5 && showSuggestions) {
+      <h3>Suggested places</h3>
+
+      <div class="city-list">
+        @for (result of suggestedCities; track result.city.id) {
+          <div class="city-card">
+            <img [src]="result.city.imageUrl" [alt]="result.city.name">
+
+            <h3>{{ result.city.name }}</h3>
+            <p><strong>{{ result.city.shortTagline }}</strong></p>
+            <p>{{ result.city.country }}</p>
+            <p>{{ result.city.description }}</p>
+
+            <button type="button" [routerLink]="['/city', result.city.id]">
+              Explore City
+            </button>
+          </div>
+        }
+      </div>
+    }
+  }
+</div>
