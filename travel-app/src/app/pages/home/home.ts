@@ -1,8 +1,9 @@
 import { Component, inject } from '@angular/core';
-import { CityService } from '../../services/city.service';
-import { City } from '../../models/city.model';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+
+import { City } from '../../models/city.model';
+import { CityService } from '../../services/city.service';
 
 interface CityRecommendation {
   city: City;
@@ -16,10 +17,11 @@ interface CityRecommendation {
   styleUrl: './home.css'
 })
 export class Home {
-  private cityService = inject(CityService);
+  private readonly cityService = inject(CityService);
 
   isDarkMode = false;
   isLoading = false;
+  showSuggestions = false;
 
   mode = '';
   searchText = '';
@@ -32,68 +34,52 @@ export class Home {
   selectedGroupType = '';
   selectedSeason = '';
   selectedBudgetStyle = '';
-  showSuggestions = false;
 
-  vibeOptions = [
-    'Beach',
-    'Snow',
-    'Mountains',
-    'Culture',
-    'Food',
-    'Photo-worthy',
-    'Nightlife',
-    'Shopping',
-    'Adventure',
-    'Wellness',
-    'Live music'
+  readonly vibeOptions = [
+  'Beach',
+  'Snow',
+  'Mountains',
+  'Culture',
+  'History',
+  'Food',
+  'Photo-worthy',
+  'Nightlife',
+  'Shopping',
+  'Adventure',
+  'Wellness',
+  'Live music'
+];
+
+  readonly groupTypes = [
+    'Young people',
+    'Family',
+    'Couple',
+    'Solo'
   ];
 
-  groupTypes = ['Young people', 'Family', 'Couple', 'Solo'];
-  seasons = ['Summer', 'Winter', 'Spring', 'Autumn'];
-  budgetStyles = ['Budget-friendly', 'Standard', 'Luxury'];
+  readonly seasons = [
+    'Summer',
+    'Winter',
+    'Spring',
+    'Autumn'
+  ];
+
+  readonly budgetStyles = [
+    'Budget-friendly',
+    'Standard',
+    'Luxury'
+  ];
 
   constructor() {
     this.loadCities();
   }
 
-  toggleDarkMode(): void {
-    this.isDarkMode = !this.isDarkMode;
-  }
-
-  loadCities(): void {
-    this.cityService.getCitiesFromApi().subscribe({
-      next: (citiesFromBackend) => {
-        this.cities = citiesFromBackend.map(city => ({
-          ...city,
-          mustVisit: city.mustVisit ?? [],
-          bestFor: city.bestFor ?? [],
-          groupTypes: city.groupTypes ?? [],
-          seasons: city.seasons ?? [],
-          photoSpots: city.photoSpots ?? [],
-          topAttractions: city.topAttractions ?? [],
-          bestCafes: city.bestCafes ?? [],
-          bestRestaurants: city.bestRestaurants ?? [],
-          localFoods: city.localFoods ?? [],
-          travelTips: city.travelTips ?? [],
-          weatherInfo: city.weatherInfo ?? '',
-          bestTimeToVisit: city.bestTimeToVisit ?? '',
-          recommendedStay: city.recommendedStay ?? ''
-        }));
-
-        console.log('Cities loaded from backend:', this.cities);
-      },
-      error: (error) => {
-        console.error('Could not load cities from backend:', error);
-      }
-    });
-  }
-
   get filteredCities(): City[] {
-    if (!this.searchText.trim()) {
+    const searchValue = this.searchText.trim().toLowerCase();
+
+    if (!searchValue) {
       return [];
     }
-
-    const searchValue = this.searchText.toLowerCase().trim();
 
     return this.cities.filter(city =>
       city.name.toLowerCase().includes(searchValue) ||
@@ -101,8 +87,115 @@ export class Home {
     );
   }
 
+  toggleDarkMode(): void {
+    this.isDarkMode = !this.isDarkMode;
+  }
+
   chooseMode(selectedMode: string): void {
-    this.mode = selectedMode;
+  this.mode = selectedMode;
+  this.searchText = '';
+  this.assistantStep = 1;
+
+  this.selectedVibes = [];
+  this.selectedGroupType = '';
+  this.selectedSeason = '';
+  this.selectedBudgetStyle = '';
+
+  this.showSuggestions = false;
+  this.suggestedCities = [];
+}
+
+  toggleVibe(vibe: string): void {
+    if (this.selectedVibes.includes(vibe)) {
+      this.selectedVibes = this.selectedVibes.filter(
+        selectedVibe => selectedVibe !== vibe
+      );
+    } else {
+      this.selectedVibes = [...this.selectedVibes, vibe];
+    }
+
+    this.clearSuggestions();
+  }
+
+  suggestDestinations(): void {
+  this.suggestedCities = this.cities
+    .filter(city => {
+      const matchesVibes =
+       this.selectedVibes.length === 0 ||
+        this.selectedVibes.every(selectedVibe =>
+        city.bestFor.some(cityVibe =>
+       cityVibe.trim().toLowerCase() ===
+       selectedVibe.trim().toLowerCase()
+    )
+  );
+
+      const matchesGroup =
+        this.selectedGroupType === '' ||
+        city.groupTypes.includes(this.selectedGroupType);
+
+      const matchesSeason =
+        this.selectedSeason === '' ||
+        city.seasons.includes(this.selectedSeason);
+
+      const matchesBudget =
+        this.selectedBudgetStyle === '' ||
+        city.budgetStyle === this.selectedBudgetStyle;
+
+      return (
+        matchesVibes &&
+        matchesGroup &&
+        matchesSeason &&
+        matchesBudget
+      );
+    })
+    .map(city => ({
+      city,
+      score: 1
+    }));
+
+  this.showSuggestions = true;
+  this.assistantStep = 5;
+}
+  private loadCities(): void {
+    this.cityService.getCitiesFromApi().subscribe({
+      next: citiesFromBackend => {
+        this.cities = citiesFromBackend.map(city =>
+          this.normalizeCity(city)
+        );
+      },
+      error: error => {
+        console.error('Could not load cities from backend:', error);
+        this.cities = [];
+      }
+    });
+    console.log(
+  this.cities.map(city => ({
+    name: city.name,
+    bestFor: city.bestFor
+  }))
+);
+  }
+
+  private normalizeCity(city: City): City {
+    return {
+      ...city,
+      mustVisit: city.mustVisit ?? [],
+      bestFor: city.bestFor ?? [],
+      groupTypes: city.groupTypes ?? [],
+      seasons: city.seasons ?? [],
+      photoSpots: city.photoSpots ?? [],
+      topAttractions: city.topAttractions ?? [],
+      bestCafes: city.bestCafes ?? [],
+      bestRestaurants: city.bestRestaurants ?? [],
+      localFoods: city.localFoods ?? [],
+      travelTips: city.travelTips ?? [],
+      weatherInfo: city.weatherInfo ?? '',
+      bestTimeToVisit: city.bestTimeToVisit ?? '',
+      recommendedStay: city.recommendedStay ?? ''
+    };
+  }
+
+  private resetAssistant(): void {
     this.searchText = '';
     this.assistantStep = 1;
 
@@ -111,49 +204,12 @@ export class Home {
     this.selectedSeason = '';
     this.selectedBudgetStyle = '';
 
+    this.clearSuggestions();
+  }
+
+  private clearSuggestions(): void {
     this.showSuggestions = false;
     this.isLoading = false;
     this.suggestedCities = [];
-  }
-
-  toggleVibe(vibe: string): void {
-    if (this.selectedVibes.includes(vibe)) {
-      this.selectedVibes = this.selectedVibes.filter(v => v !== vibe);
-    } else {
-      this.selectedVibes.push(vibe);
-    }
-
-    this.showSuggestions = false;
-    this.suggestedCities = [];
-  }
-
-  suggestDestinations(): void {
-    this.suggestedCities = this.cities
-      .map(city => {
-        let score = 0;
-
-        if (city.bestFor.some(tag => this.selectedVibes.includes(tag))) {
-          score++;
-        }
-
-        if (city.groupTypes.includes(this.selectedGroupType)) {
-          score++;
-        }
-
-        if (city.seasons.includes(this.selectedSeason)) {
-          score++;
-        }
-
-        if (city.budgetStyle === this.selectedBudgetStyle) {
-          score++;
-        }
-
-        return { city, score };
-      })
-      .filter(result => result.score > 0)
-      .sort((a, b) => b.score - a.score);
-
-    this.showSuggestions = true;
-    this.assistantStep = 5;
   }
 }

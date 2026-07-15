@@ -1,3 +1,8 @@
+export interface PhotoSpot {
+  name: string;
+  imageUrl: string;
+}
+
 export interface City {
   id: number;
   name: string;
@@ -9,22 +14,22 @@ export interface City {
   bestFor: string[];
   groupTypes: string[];
   seasons: string[];
-  budgetStyle: 'Budget-friendly' | 'Standard' | 'Luxury';
 
-  photoSpots: {
-    name: string;
-    imageUrl: string;
-  }[];
+  budgetStyle: 'Budget-friendly' | 'Standard' | 'Luxury';
+  averageBudget: number;
+
+  photoSpots: PhotoSpot[];
 
   topAttractions: string[];
   bestCafes: string[];
   bestRestaurants: string[];
   localFoods: string[];
+
   weatherInfo: string;
   bestTimeToVisit: string;
-  travelTips: string[];
   recommendedStay: string;
 
-  averageBudget: number;
+  travelTips: string[];
+
   imageUrl: string;
 }

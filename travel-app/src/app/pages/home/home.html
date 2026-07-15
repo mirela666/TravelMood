@@ -1,5 +1,5 @@
-
 <div class="home" [class.dark-mode]="isDarkMode">
+
   <section class="hero-banner">
     <div class="hero-actions">
       <button type="button" (click)="toggleDarkMode()">
@@ -31,9 +31,6 @@
     </div>
   </section>
 
-
- 
-
   @if (mode === 'destination') {
     <input
       type="text"
@@ -52,12 +49,17 @@
       @for (city of filteredCities; track city.id) {
         <div class="city-card">
           <img [src]="city.imageUrl" [alt]="city.name">
+
           <h3>{{ city.name }}</h3>
           <p><strong>{{ city.shortTagline }}</strong></p>
           <p>{{ city.country }}</p>
           <p>{{ city.description }}</p>
 
-          <button type="button" [routerLink]="['/city', city.id]">
+          <button
+            type="button"
+            [routerLink]="['/city', city.id]"
+            [state]="{ city: city }"
+          >
             Explore City
           </button>
         </div>
@@ -66,6 +68,7 @@
   }
 
   @if (mode === 'assistant') {
+
     @if (assistantStep === 1) {
       <h3>Choose your vibe</h3>
 
@@ -81,7 +84,11 @@
         }
       </div>
 
-      <button type="button" class="next-button" (click)="assistantStep = 2">
+      <button
+        type="button"
+        class="next-button"
+        (click)="assistantStep = 2"
+      >
         Next →
       </button>
     }
@@ -101,7 +108,11 @@
         }
       </div>
 
-      <button type="button" class="next-button" (click)="assistantStep = 3">
+      <button
+        type="button"
+        class="next-button"
+        (click)="assistantStep = 3"
+      >
         Next →
       </button>
     }
@@ -121,7 +132,11 @@
         }
       </div>
 
-      <button type="button" class="next-button" (click)="assistantStep = 4">
+      <button
+        type="button"
+        class="next-button"
+        (click)="assistantStep = 4"
+      >
         Next →
       </button>
     }
@@ -151,26 +166,41 @@
       </button>
     }
 
-    
     @if (assistantStep === 5 && showSuggestions) {
-      <h3>Suggested places</h3>
 
-      <div class="city-list">
-        @for (result of suggestedCities; track result.city.id) {
-          <div class="city-card">
-            <img [src]="result.city.imageUrl" [alt]="result.city.name">
+      @if (suggestedCities.length === 0) {
+        <div class="empty-state">
+          <h3>😕 No exact destination match</h3>
+          <p>Try changing one of your preferences.</p>
+        </div>
+      } @else {
+        <h3>Suggested places</h3>
 
-            <h3>{{ result.city.name }}</h3>
-            <p><strong>{{ result.city.shortTagline }}</strong></p>
-            <p>{{ result.city.country }}</p>
-            <p>{{ result.city.description }}</p>
+        <div class="city-list">
+          @for (result of suggestedCities; track result.city.id) {
+            <div class="city-card">
+              <img
+                [src]="result.city.imageUrl"
+                [alt]="result.city.name"
+              >
 
-            <button type="button" [routerLink]="['/city', result.city.id]">
-              Explore City
-            </button>
-          </div>
-        }
-      </div>
+              <h3>{{ result.city.name }}</h3>
+              <p><strong>{{ result.city.shortTagline }}</strong></p>
+              <p>{{ result.city.country }}</p>
+              <p>{{ result.city.description }}</p>
+
+              <button
+                type="button"
+                [routerLink]="['/city', result.city.id]"
+                [state]="{ city: result.city }"
+              >
+                Explore City
+              </button>
+            </div>
+          }
+        </div>
+      }
     }
   }
+
 </div>

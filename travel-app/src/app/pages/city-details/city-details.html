@@ -1,94 +1,116 @@
 @if (city) {
 
-<div class="city-container">
+  <div class="city-container">
 
-  <button class="back-button" routerLink="/">
-    ← Back to Home
-  </button>
+    <button
+      type="button"
+      class="back-button"
+      routerLink="/"
+    >
+      ← Back to Home
+    </button>
 
-  <img
-    class="city-image"
-    [src]="city.imageUrl"
-    [alt]="city.name"
-  >
+    <img
+      class="city-image"
+      [src]="city.imageUrl"
+      [alt]="city.name"
+    >
 
-  <h1 class="city-title">{{ city.name }}</h1>
+    <h1 class="city-title">{{ city.name }}</h1>
 
-  <p class="tagline">{{ city.shortTagline }}</p>
+    <p class="tagline">{{ city.shortTagline }}</p>
 
-  <p>{{ city.description }}</p>
+    <p>{{ city.description }}</p>
 
-  <h2>📍 Top Attractions</h2>
+    <h2>📍 Top Attractions</h2>
 
-  @for (place of city.topAttractions; track place) {
-    <p> {{ place }}</p>
-  }
-
-  <h2>☕ Best Cafés</h2>
-
-  @for (cafe of city.bestCafes; track cafe) {
-    <p> {{ cafe }}</p>
-  }
-
-  <h2>🍝 Best Restaurants</h2>
-
-  @for (restaurant of city.bestRestaurants; track restaurant) {
-    <p> {{ restaurant }}</p>
-  }
-
-  <h2>🍽️ Local Foods</h2>
-
-  @for (food of city.localFoods; track food) {
-    <p>{{ food }}</p>
-  }
-
-  <h2>📸 Photo Spots</h2>
-
-  <div class="photo-grid">
-    @for (spot of city.photoSpots; track spot.name) {
-      <div class="photo-card">
-        <img [src]="spot.imageUrl" [alt]="spot.name">
-        <p>{{ spot.name }}</p>
-      </div>
+    @for (place of city.topAttractions; track place) {
+      <p>{{ place }}</p>
     }
+
+    <h2>☕ Best Cafés</h2>
+
+    @for (cafe of city.bestCafes; track cafe) {
+      <p>{{ cafe }}</p>
+    }
+
+    <h2>🍝 Best Restaurants</h2>
+
+    @for (restaurant of city.bestRestaurants; track restaurant) {
+      <p>{{ restaurant }}</p>
+    }
+
+    <h2>🍽️ Local Foods</h2>
+
+    @for (food of city.localFoods; track food) {
+      <p>{{ food }}</p>
+    }
+
+    <h2>📸 Photo Spots</h2>
+
+    <div class="photo-grid">
+      @for (spot of city.photoSpots; track spot.name) {
+        <div class="photo-card">
+          <img [src]="spot.imageUrl" [alt]="spot.name">
+          <p>{{ spot.name }}</p>
+        </div>
+      }
+    </div>
+
+    <h2>💡 Travel Tips</h2>
+
+    @for (tip of city.travelTips; track tip) {
+      <p>{{ tip }}</p>
+    }
+
+    <h2>🌤️ Weather & Best Time to Visit</h2>
+
+    <p>🌦️ {{ city.weatherInfo }}</p>
+
+    <p>Recommended stay: {{ city.recommendedStay }}</p>
+
+    <p>Best time to visit: {{ city.bestTimeToVisit }}</p>
+
+    <button
+  type="button"
+  class="save-button"
+  (click)="toggleSave()"
+>
+  {{ isSaved ? '❤️ Remove from Favorites' : '🤍 Save Destination' }}
+</button>
+
+    
+    <a
+      class="map-button"
+      [href]="'https://www.google.com/maps/search/?api=1&query=' + city.name"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      📍 Open in Google Maps
+    </a>
+
+    <button
+      type="button"
+      class="share-button"
+      (click)="shareDestination()"
+    >
+      🔗 Share Destination
+    </button>
+
   </div>
 
-  <h2>💡 Travel Tips</h2>
+} @else if (cityNotFound) {
 
-  @for (tip of city.travelTips; track tip) {
-    <p>{{ tip }}</p>
-  }
+  <div class="city-container">
+    <h2>City not found.</h2>
 
-  <h2>🌤️ Weather & Best Time to Visit</h2>
-
-  <p>🌦️ {{ city.weatherInfo }}</p>
-
-  <p> Recommended Stay {{ city.recommendedStay }}</p>
-
-  <p> Best time to visit: {{ city.bestTimeToVisit }}</p>
-
-  <button type="button" class="save-button" (click)="toggleSave()">
-  {{ isSaved ? '❤️ Saved' : '🤍 Save Destination' }}
-</button>
-<a
-  class="map-button"
-  [href]="'https://www.google.com/maps/search/?api=1&query=' + city.name"
-  target="_blank"
->
-  📍Open in Google Maps
-</a> 
-<button
-  type="button"
-  class="share-button"
-  (click)="shareDestination()"
->
-  🔗 Share Destination
-</button>
-
-</div>
-
-} @else {
-
-<h2>City not found.</h2>
+    <button
+      type="button"
+      class="back-button"
+      routerLink="/"
+    >
+      ← Back to Home
+    </button>
+  </div>
 
 }
